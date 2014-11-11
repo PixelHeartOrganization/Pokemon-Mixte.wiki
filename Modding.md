@@ -10,7 +10,7 @@ Voici le sommaire pour créer le mod :
 5. Nouveau Type
 6. Résultat
 
-### Préparation
+## Préparation
 Pour commencer, télécharger Unity 3D, et télécharger les sources de jeu sur GitHub et installez-les.
 
 Maintenant nous allons créer notre premier MonoBehaviour,  déclarer d'abord une variable :
@@ -23,4 +23,54 @@ Puis déclarons dans la fonction Start(), les paramètres de notre variable :
        ExampleMod = Mod("MyMod");
     }
 
-Voilà, la préparation est terminée, maintenant regardez la suite !
+Voilà, la préparation est terminée, attachée vôtre MonoBehaviour à un GameObject comme la Caméra, maintenant regardez la suite !
+
+# Mon organisation + class finale
+Je vous conseille de faire une fonction pour les espèces, une pour les attaques, une pour les natures et une pour les types comme cette class :
+
+    var ExampleMod:Mod;
+    
+    function Start ()
+    {
+       ExampleMod = Mod("MyMod");
+       
+       Espece();
+       Attaque();
+       Nature();
+       Type();
+    }
+    
+    function Espece()
+    {
+       
+    }
+    
+    function Attaque()
+    {
+       
+    }
+    
+    function Nature()
+    {
+       
+    }
+    
+    function Type()
+    {
+       
+    }
+
+## Une nouvelle Espèce
+Dans cette partie nous allons apprendre à créer une nouvelle Espèce de Pokémon.
+
+Commençons par déclarer une nouvelle variable dans notre class :
+<code>var ExampleEspece:Espece</code>
+
+Maintenant fais, nous allons rajoutez dans la fonction Start () cette ligne :
+<code>ExampleEspece = Espece(pv, att, atts, def, defs, vitesse);</code>
+Aussi remplacez ces paramètres par les stats de bases (int) de vôtre espèce (voir Poképédia ou Bulbapédia pour savoir à quoi sert les stats de bases).
+
+Cela nous donne pour un Salamèche :
+<code>ExampleEspece = Espece(39, 52, 60, 43, 50, 65);</code>
+
+Maintenant c'est fait ! Une nouvelle Espèce a été ajouté au jeu !
