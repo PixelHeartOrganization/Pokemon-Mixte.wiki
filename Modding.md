@@ -3,14 +3,11 @@ Note : Le tutoriel peut être mauvais ainsi que le résultat car le jeu n'a pas 
 Bienvenue dans le tutoriel pour apprendre à créer un mod Pokemon Mixte.
 Voici le sommaire pour créer le mod :
 
-Préparation
+1. Préparation
+2. Une nouvelle Espèce
+3. Les Attaques
+4. Les Natures
+5. Nouveau Type
+6. Résultat
 
-Une nouvelle Espèce
-
-Les Attaques
-
-Les Natures
-
-Nouveau Type
-
-Résultat
+1. Préparation
