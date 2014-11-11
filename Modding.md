@@ -71,6 +71,7 @@ Pour commencer, créons une nouvelle variable :
 Maintenant, dans la fonction Start() ou InitType(), rajoutons ceci :
 
 <code>ExampleType = Type(id, nom);</code>
+
 id reprèsente l'id (int) de notre type (les id de -1 à 19 sont déjà pris dans le jeu).
 nom reprèsente son appelation (String).
 
