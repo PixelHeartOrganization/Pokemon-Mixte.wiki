@@ -34,28 +34,28 @@ Je vous conseille de faire une fonction pour les espèces, une pour les attaques
     {
        ExampleMod = Mod("MyMod");
        
-       Espece();
-       Attaque();
-       Nature();
-       Type();
+       InitEspece();
+       InitAttaque();
+       InitNature();
+       InitType();
     }
     
-    function Espece()
+    function InitEspece()
     {
        
     }
     
-    function Attaque()
+    function InitAttaque()
     {
        
     }
     
-    function Nature()
+    function InitNature()
     {
        
     }
     
-    function Type()
+    function InitType()
     {
        
     }
@@ -66,7 +66,7 @@ Dans cette partie nous allons apprendre à créer une nouvelle Espèce de Pokém
 Commençons par déclarer une nouvelle variable dans notre class :
 <code>var ExampleEspece:Espece</code>
 
-Maintenant fais, nous allons rajoutez dans la fonction Start () cette ligne :
+Maintenant fais, nous allons rajoutez dans la fonction Start () ou Espece cette ligne :
 <code>ExampleEspece = Espece(pv, att, atts, def, defs, vitesse);</code>
 Aussi remplacez ces paramètres par les stats de bases (int) de vôtre espèce (voir Poképédia ou Bulbapédia pour savoir à quoi sert les stats de bases).
 
@@ -74,3 +74,38 @@ Cela nous donne pour un Salamèche :
 <code>ExampleEspece = Espece(39, 52, 60, 43, 50, 65);</code>
 
 Maintenant c'est fait ! Une nouvelle Espèce a été ajouté au jeu !
+
+### Class finale
+
+    var ExampleMod:Mod;
+    var ExampleEspece:Espece
+    
+    function Start ()
+    {
+       ExampleMod = Mod("MyMod");
+       
+       InitEspece();
+       InitAttaque();
+       InitNature();
+       InitType();
+    }
+    
+    function InitEspece()
+    {
+       ExampleEspece = Espece(pv, att, atts, def, defs, vitesse);
+    }
+    
+    function InitAttaque()
+    {
+       
+    }
+    
+    function InitNature()
+    {
+       
+    }
+    
+    function InitType()
+    {
+       
+    }
