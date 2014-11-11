@@ -4,13 +4,13 @@ Bienvenue dans le tutoriel pour apprendre à créer un mod Pokemon Mixte.
 Voici le sommaire pour créer le mod :
 
 1. Préparation
-2. Une nouvelle Espèce
-3. Les Attaques
-4. Les Natures
-5. Nouveau Type
+2. Nouveau Type
+3. Une nouvelle Espèce
+4. Les Attaques
+5. Les Natures
 6. Résultat
 
-## Préparation
+# Préparation
 Pour commencer, télécharger Unity 3D, et télécharger les sources de jeu sur GitHub et installez-les.
 
 Maintenant nous allons créer notre premier MonoBehaviour,  déclarer d'abord une variable :
@@ -60,25 +60,25 @@ Je vous conseille de faire une fonction pour les espèces, une pour les attaques
        
     }
 
-## Une nouvelle Espèce
-Dans cette partie nous allons apprendre à créer une nouvelle Espèce de Pokémon.
+# Les Types
+Maintenant que nous avons préparer les principales affaires, il est temps de créer : un nouveau Type !
 
-Commençons par déclarer une nouvelle variable dans notre class :
-<code>var ExampleEspece:Espece</code>
+Pour commencer, créons une nouvelle variable :
+<code>var ExampleType:Type;</code>
 
-Maintenant fais, nous allons rajoutez dans la fonction Start () ou Espece cette ligne :
-<code>ExampleEspece = Espece(pv, att, atts, def, defs, vitesse);</code>
-Aussi remplacez ces paramètres par les stats de bases (int) de vôtre espèce (voir Poképédia ou Bulbapédia pour savoir à quoi sert les stats de bases).
+Maintenant, dans la fonction Start() ou InitType(), rajoutons ceci :
+<code>ExampleType = Type(id, nom);</code>
+id reprèsente l'id (int) de notre type (les id de -1 à 19 sont déjà pris dans le jeu).
+nom reprèsente son appelation (String).
 
-Cela nous donne pour un Salamèche :
-<code>ExampleEspece = Espece(39, 52, 60, 43, 50, 65);</code>
+Note : Les faiblesses et resistances ne sont pas encore implémentés dans le jeu, cet article sera modifiés plus tard pour les insérer.
 
-Maintenant c'est fait ! Une nouvelle Espèce a été ajouté au jeu !
+Notre type et enfin créer ! Regardons comment créer une Espèce.
 
-### Class finale
+## Class finale
 
     var ExampleMod:Mod;
-    var ExampleEspece:Espece
+    var ExampleType:Type;
     
     function Start ()
     {
@@ -92,7 +92,7 @@ Maintenant c'est fait ! Une nouvelle Espèce a été ajouté au jeu !
     
     function InitEspece()
     {
-       ExampleEspece = Espece(pv, att, atts, def, defs, vitesse);
+       ExampleType = Type(20, "Gravité");
     }
     
     function InitAttaque()
@@ -108,4 +108,57 @@ Maintenant c'est fait ! Une nouvelle Espèce a été ajouté au jeu !
     function InitType()
     {
        
+    }
+
+# Une nouvelle Espèce
+Dans cette partie nous allons apprendre à créer une nouvelle Espèce de Pokémon.
+
+Commençons par déclarer une nouvelle variable dans notre class :
+<code>var ExampleEspece:Espece;</code>
+
+Maintenant fais, nous allons rajoutez dans la fonction Start() ou InitEspece() cette ligne :
+<code>ExampleEspece = Espece(type1, type2, pv, att, atts, def, defs, vitesse, nom);</code>
+Aussi remplacez ces paramètres par les stats de bases (int) de vôtre espèce (voir Poképédia ou Bulbapédia pour savoir à quoi sert les stats de bases).
+Remplacez type1 et type2 par les variables (Type) construits auparavant.
+Et bien sur, nom est le nom de l'espèce (String);
+
+Cela donne pour moi ça :
+<code>ExampleEspece = Espece(ExampleType, null, 59, 68, 95, 25, 55, 55, "Graviton");</code>
+
+Maintenant c'est fait ! Une nouvelle Espèce a été ajouté au jeu !
+
+### Class finale
+
+    var ExampleMod:Mod;
+    var ExampleType:Type;
+    var ExampleEspece:Espece
+    
+    function Start ()
+    {
+       ExampleMod = Mod("MyMod");
+       
+       InitEspece();
+       InitAttaque();
+       InitNature();
+       InitType();
+    }
+    
+    function InitEspece()
+    {
+       ExampleEspece = Espece(ExampleType, null, 59, 68, 95, 25, 55, 55, "Graviton");
+    }
+    
+    function InitAttaque()
+    {
+       
+    }
+    
+    function InitNature()
+    {
+       
+    }
+    
+    function InitType()
+    {
+       ExampleType = Type(20, "Gravité");
     }
