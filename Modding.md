@@ -25,7 +25,7 @@ Puis déclarons dans la fonction Start(), les paramètres de notre variable :
 
 Voilà, la préparation est terminée, attachée vôtre MonoBehaviour à un GameObject comme la Caméra, maintenant regardez la suite !
 
-# Mon organisation + class finale
+### Mon organisation + class finale
 Je vous conseille de faire une fonction pour les espèces, une pour les attaques, une pour les natures et une pour les types comme cette class :
 
     var ExampleMod:Mod;
