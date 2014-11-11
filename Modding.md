@@ -75,7 +75,7 @@ Note : Les faiblesses et resistances ne sont pas encore implémentés dans le je
 
 Notre type et enfin créer ! Regardons comment créer une Espèce.
 
-## Class finale
+### Class finale
 
     var ExampleMod:Mod;
     var ExampleType:Type;
@@ -162,3 +162,14 @@ Maintenant c'est fait ! Une nouvelle Espèce a été ajouté au jeu !
     {
        ExampleType = Type(20, "Gravité");
     }
+
+# Les Attaques
+Yes, j'ai mon Espèce, mon Type, et maintenant nous allons créer une nouvelle attaque !
+
+Comme d'habitude, une variable à déclarer :
+<code>var ExampleAttaque:Attak;</code>
+
+Puis une ligne à ajouter dans Start() ou InitAttaque() :
+<code>ExampleAttaque = Attak(nom, type, pss, pui, prec, pp);</code>
+
+Page en construction...
