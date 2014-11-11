@@ -14,6 +14,7 @@ Voici le sommaire pour créer le mod :
 Pour commencer, télécharger Unity 3D, et télécharger les sources de jeu sur GitHub et installez-les.
 
 Maintenant nous allons créer notre premier MonoBehaviour,  déclarer d'abord une variable :
+
 <code>var ExampleMod:Mod;</code>
 
 Puis déclarons dans la fonction Start(), les paramètres de notre variable :
@@ -64,9 +65,11 @@ Je vous conseille de faire une fonction pour les espèces, une pour les attaques
 Maintenant que nous avons préparer les principales affaires, il est temps de créer : un nouveau Type !
 
 Pour commencer, créons une nouvelle variable :
+
 <code>var ExampleType:Type;</code>
 
 Maintenant, dans la fonction Start() ou InitType(), rajoutons ceci :
+
 <code>ExampleType = Type(id, nom);</code>
 id reprèsente l'id (int) de notre type (les id de -1 à 19 sont déjà pris dans le jeu).
 nom reprèsente son appelation (String).
@@ -114,6 +117,7 @@ Notre type et enfin créer ! Regardons comment créer une Espèce.
 Dans cette partie nous allons apprendre à créer une nouvelle Espèce de Pokémon.
 
 Commençons par déclarer une nouvelle variable dans notre class :
+
 <code>var ExampleEspece:Espece;</code>
 
 Maintenant fais, nous allons rajoutez dans la fonction Start() ou InitEspece() cette ligne :
@@ -123,6 +127,7 @@ Remplacez type1 et type2 par les variables (Type) construits auparavant.
 Et bien sur, nom est le nom de l'espèce (String);
 
 Cela donne pour moi ça :
+
 <code>ExampleEspece = Espece(ExampleType, null, 59, 68, 95, 25, 55, 55, "Graviton");</code>
 
 Maintenant c'est fait ! Une nouvelle Espèce a été ajouté au jeu !
@@ -167,9 +172,11 @@ Maintenant c'est fait ! Une nouvelle Espèce a été ajouté au jeu !
 Yes, j'ai mon Espèce, mon Type, et maintenant nous allons créer une nouvelle attaque !
 
 Comme d'habitude, une variable à déclarer :
+
 <code>var ExampleAttaque:Attak;</code>
 
 Puis une ligne à ajouter dans Start() ou InitAttaque() :
+
 <code>ExampleAttaque = Attak(nom, type, pss, pui, prec, pp);</code>
 
 Page en construction...
