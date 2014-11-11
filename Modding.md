@@ -18,9 +18,9 @@ Maintenant nous allons créer notre premier MonoBehaviour,  déclarer d'abord un
 
 Puis déclarons dans la fonction Start(), les paramètres de notre variable :
 
-`function Start ()`
-`{`
-    `ExampleMod = Mod("MyMod");`
-`}`
+    function Start ()
+{
+    ExampleMod = Mod("MyMod");
+}
 
 Voilà, la préparation est terminée, maintenant regardez la suite !
