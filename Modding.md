@@ -125,7 +125,7 @@ Maintenant fais, nous allons rajoutez dans la fonction Start() ou InitEspece() c
 <code>ExampleEspece = Espece(type1, type2, pv, att, atts, def, defs, vitesse, nom);</code>
 Aussi remplacez ces paramètres par les stats de bases (int) de vôtre espèce (voir Poképédia ou Bulbapédia pour savoir à quoi sert les stats de bases).
 Remplacez type1 et type2 par les variables (Type) construits auparavant.
-Et bien sur, nom est le nom de l'espèce (String);
+Et bien sur, nom est le nom de l'espèce (String).
 
 Cela donne pour moi ça :
 
@@ -180,4 +180,51 @@ Puis une ligne à ajouter dans Start() ou InitAttaque() :
 
 <code>ExampleAttaque = Attak(nom, type, pss, pui, prec, pp);</code>
 
+nom, représente le nom de l'attaque (String).
+type, bah, son type.
+pss représente la catégorie de l'attaque (int) qui est soit 0 (Physique), 1 (Spécial), ou 2 (Status).
+pui représente la puissance de l'attaque.
+prec est la précision de l'attaque.
+pp reprèsente le nombre de points de pouvoir du Pokémon.
+
+Ca peut donner par exemple ceci :
+
+<code>ExampleAttaque = Attak("Nouvelle Comète", ExampleType, 1, 80, 100, 10);</code>
+
+### Class finale
+
+    var ExampleMod:Mod;
+    var ExampleType:Type;
+    var ExampleEspece:Espece
+    var ExampleAttaque:Attak;
+    
+    function Start ()
+    {
+       ExampleMod = Mod("MyMod");
+       
+       InitEspece();
+       InitAttaque();
+       InitNature();
+       InitType();
+    }
+    
+    function InitEspece()
+    {
+       ExampleEspece = Espece(ExampleType, null, 59, 68, 95, 25, 55, 55, "Graviton");
+    }
+    
+    function InitAttaque()
+    {
+       ExampleAttaque = Attak("Nouvelle Comète", ExampleType, 1, 80, 100, 10);
+    }
+    
+    function InitNature()
+    {
+       
+    }
+    
+    function InitType()
+    {
+       ExampleType = Type(20, "Gravité");
+    }
 Page en construction...
