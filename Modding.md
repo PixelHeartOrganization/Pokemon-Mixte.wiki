@@ -6,9 +6,8 @@ Voici le sommaire pour créer le mod :
 1. Préparation
 2. Nouveau Type
 3. Une nouvelle Espèce
-4. Les Attaques
-5. Les Natures
-6. Résultat
+4. Les Attaques et les Natures
+5. Résultat
 
 # Préparation
 Pour commencer, télécharger Unity 3D, et télécharger les sources de jeu sur GitHub et installez-les.
@@ -75,7 +74,23 @@ Maintenant, dans la fonction Start() ou InitType(), rajoutons ceci :
 id reprèsente l'id (int) de notre type (les id de -1 à 19 sont déjà pris dans le jeu).
 nom reprèsente son appelation (String).
 
-Note : Les faiblesses et resistances ne sont pas encore implémentés dans le jeu, cet article sera modifiés plus tard pour les insérer.
+C'est une chose de faite, maintenant, rajoutons les faiblesses et resistances (à votre choix).
+
+    ExampleType.AddFaiblesse(faiblesse, nombre);
+    ExampleType.AddResistance(resistance, nombre);
+
+faiblesse représente l'id du type auquel il y a une faiblesse.
+resistante représente l'id du type auquel il y a une resistante.
+Et nombre représente la place de la faiblesse/resistance, elle varie de 0 à 4, c'est-à-dire que vous pouvez mettre jusqu'à 5 faiblesses/resistance à vôtre type.
+
+Par exemple ceci :
+
+    ExampleType.AddFaiblesse(2, 0);
+    ExampleType.AddFaiblesse(3, 1);
+    ExampleType.AddFaiblesse(7, 2);
+    
+    ExampleType.AddResistance(5, 0);
+    ExampleType.AddResistance(8, 1);
 
 Notre type et enfin créer ! Regardons comment créer une Espèce.
 
@@ -96,7 +111,7 @@ Notre type et enfin créer ! Regardons comment créer une Espèce.
     
     function InitEspece()
     {
-       ExampleType = Type(20, "Gravité");
+       
     }
     
     function InitAttaque()
@@ -111,7 +126,14 @@ Notre type et enfin créer ! Regardons comment créer une Espèce.
     
     function InitType()
     {
+       ExampleType = Type(20, "Gravité");
        
+       ExampleType.AddFaiblesse(2, 0);
+       ExampleType.AddFaiblesse(3, 1);
+       ExampleType.AddFaiblesse(7, 2);
+       
+       ExampleType.AddResistance(5, 0);
+       ExampleType.AddResistance(8, 1);
     }
 
 # Une nouvelle Espèce
@@ -167,11 +189,19 @@ Maintenant c'est fait ! Une nouvelle Espèce a été ajouté au jeu !
     function InitType()
     {
        ExampleType = Type(20, "Gravité");
+       
+       ExampleType.AddFaiblesse(2, 0);
+       ExampleType.AddFaiblesse(3, 1);
+       ExampleType.AddFaiblesse(7, 2);
+       
+       ExampleType.AddResistance(5, 0);
+       ExampleType.AddResistance(8, 1);
     }
 
-# Les Attaques
-Yes, j'ai mon Espèce, mon Type, et maintenant nous allons créer une nouvelle attaque !
+# Les Attaques et les Natures
+Yes, j'ai mon Espèce, mon Type, et maintenant nous allons créer une nouvelle attaque  et une Nature !
 
+## Les Attaques
 Comme d'habitude, une variable à déclarer :
 
 <code>var ExampleAttaque:Attak;</code>
@@ -191,12 +221,28 @@ Ca peut donner par exemple ceci :
 
 <code>ExampleAttaque = Attak("Nouvelle Comète", ExampleType, 1, 80, 100, 10);</code>
 
+## Les Natures
+Les Natures, c'est super simple, juste une variable :
+
+<code>var ExampleNature:Nature;</code>
+
+Ainsi que le constructeur de la class Nature a appeler (Dans Start() ou InitNature()).
+
+<code>ExampleNature = Nature(att, atts, def, defs, vitesse);</code>
+
+Remplacer ces noms par vôtre choix entre ces trois chiffres : 1(Augmentation), 0(Rien), -1(Diminution).
+
+Chez moi c'est sa :
+
+<code>ExampleNature = Nature(0, 1, 0, 0, -1);</code>
+
 ### Class finale
 
     var ExampleMod:Mod;
     var ExampleType:Type;
     var ExampleEspece:Espece
     var ExampleAttaque:Attak;
+    var ExampleNature:Nature;
     
     function Start ()
     {
@@ -220,11 +266,19 @@ Ca peut donner par exemple ceci :
     
     function InitNature()
     {
-       
+       ExampleNature = Nature(0, 1, 0, 0, -1);
     }
     
     function InitType()
     {
        ExampleType = Type(20, "Gravité");
+       
+       ExampleType.AddFaiblesse(2, 0);
+       ExampleType.AddFaiblesse(3, 1);
+       ExampleType.AddFaiblesse(7, 2);
+       
+       ExampleType.AddResistance(5, 0);
+       ExampleType.AddResistance(8, 1);
     }
+
 Page en construction...
