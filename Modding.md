@@ -4,10 +4,11 @@ Bienvenue dans le tutoriel pour apprendre à créer un mod Pokemon Mixte.
 Voici le sommaire pour créer le mod :
 
 1. Préparation
-2. Nouveau Type
-3. Une nouvelle Espèce
-4. Les Attaques et les Natures
-5. Résultat
+2. Les Maps
+3. Nouveau Type
+4. Une nouvelle Espèce
+5. Les Attaques et les Natures
+6. Résultat
 
 # Préparation
 Pour commencer, télécharger Unity 3D, et télécharger les sources de jeu sur GitHub et installez-les.
@@ -60,8 +61,51 @@ Je vous conseille de faire une fonction pour les espèces, une pour les attaques
        
     }
 
+# Les Maps
+Dans cette partie nous nous consacrerons aux maps. Donc tout d'abord télécharger ce logiciel :
+[PokeMap](http://www.mediafire.com/download/pw7st9hl61d001m/PokeMap+0.1+Beta.RAR).
+
+Venez dans l'OS (C:), et créer un dossier se nommant "Pokemap", à l'intérieur créer un fichier se nommant "map.js" et un autre "le nom de votre map.js" (je vous le conseille pour mieux s'organiser).
+Maintenant fait, créer une nouvelle scène dans Unity 3D représentant la scène de vôtre map.
+Créez un javascript et copiez coller ce code ci :
+
+    var grass:GameObject;
+    var water:GameObject;
+    var sand:GameObject;
+    var wood:GameObject;
+    
+    function CreateDecor(rotation:Vector3, posX:int, posZ:int, object:GameObject, bool:boolean)
+    {
+        if (bool)
+        Instantiate(object, Vector3(posX, object.transform.localScale.y/2, posZ), Quaternion.Euler(rotation.x, rotation.y, rotation.z));
+        
+        else
+        Instantiate(object, Vector3(posX, 0, posZ), Quaternion.Euler(rotation.x, rotation.y, rotation.z));
+    }
+    
+    function Start()
+    {
+        
+    }
+
+Assignez le fichier a un GameObject et les variables depuis l'inspecteur en les cherchant dans le dossier GameObject et ImportAssets (minTree pour wood, grass, water, et sand1).
+
+Après, ouvrez PokeMap et personnaliser vôtre map comme vous le voulez.
+
+/!\ Attention /!\
+N'appuyer jamais deux fois ou plus sur une case (sauf avec l'arbre ou seul trois fois et plus font des problèmes.
+
+Maintenant fait, copiez le contenu de map.js et collez le dans la function Start() du fichier et aussi dans celui ci "le nom de votre map.js".
+
+Rajoutez le personnage (GameObject/Characters).
+
+Lancez le jeu, et regardez vôtre map !
+
+###Résultat
+![](http://www.pixenli.com/images/1417/1417982575071597900.png)
+
 # Les Types
-Maintenant que nous avons préparer les principales affaires, il est temps de créer : un nouveau Type !
+Maintenant que nous avons préparer les principales affaires ainis que la map, il est temps de créer : un nouveau Type !
 
 Pour commencer, créons une nouvelle variable :
 
