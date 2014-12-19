@@ -1,1 +1,1 @@
-d
+Bienvenue sur le wiki Pokémon Mixte !
