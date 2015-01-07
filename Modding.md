@@ -15,7 +15,7 @@ Pour commencer, télécharger Unity 3D, et télécharger les sources de jeu sur 
 
 Maintenant nous allons créer notre premier MonoBehaviour,  déclarer d'abord une variable :
 
-<font color="red"><code>var ExampleMod:Mod;</code></font>
+<code><font color="red">var ExampleMod:Mod;</font></code>
 
 Puis déclarons dans la fonction Start(), les paramètres de notre variable :
 
