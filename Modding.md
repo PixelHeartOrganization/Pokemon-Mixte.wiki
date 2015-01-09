@@ -15,51 +15,57 @@ Pour commencer, télécharger Unity 3D, et télécharger les sources de jeu sur 
 
 Maintenant nous allons créer notre premier MonoBehaviour,  déclarer d'abord une variable :
 
-<code="JS">var ExampleMod:Mod;</code>
+``` javascript
+var ExampleMod:Mod;
+```
 
 Puis déclarons dans la fonction Start(), les paramètres de notre variable :
 
-    function Start ()
-    {
-       ExampleMod = Mod("MyMod");
-    }
+``` javascript
+function Start ()
+{
+    ExampleMod = Mod("MyMod");
+}
+```
 
 Voilà, la préparation est terminée, attachée vôtre MonoBehaviour à un GameObject comme la Caméra, maintenant regardez la suite !
 
 ### Mon organisation + class finale
 Je vous conseille de faire une fonction pour les espèces, une pour les attaques, une pour les natures et une pour les types comme cette class :
 
-    var ExampleMod:Mod;
+``` javascript
+var ExampleMod:Mod;
+
+function Start ()
+{
+    ExampleMod = Mod("MyMod");
     
-    function Start ()
-    {
-       ExampleMod = Mod("MyMod");
-       
-       InitEspece();
-       InitAttaque();
-       InitNature();
-       InitType();
-    }
+    InitEspece();
+    InitAttaque();
+    InitNature();
+    InitType();
+}
+
+function InitEspece()
+{
     
-    function InitEspece()
-    {
-       
-    }
+}
+
+function InitAttaque()
+{
     
-    function InitAttaque()
-    {
-       
-    }
+}
+
+function InitNature()
+{
     
-    function InitNature()
-    {
-       
-    }
+}
+
+function InitType()
+{
     
-    function InitType()
-    {
-       
-    }
+}
+```
 
 # Les Maps
 Dans cette partie nous nous consacrerons aux maps. Donc tout d'abord télécharger ce logiciel :
@@ -69,24 +75,26 @@ Venez dans l'OS (C:), et créer un dossier se nommant "Pokemap", à l'intérieur
 Maintenant fait, créer une nouvelle scène dans Unity 3D représentant la scène de vôtre map.
 Créez un javascript et copiez coller ce code ci :
 
-    var grass:GameObject;
-    var water:GameObject;
-    var sand:GameObject;
-    var wood:GameObject;
-    
-    function CreateDecor(rotation:Vector3, posX:int, posZ:int, object:GameObject, bool:boolean)
-    {
-        if (bool)
-        Instantiate(object, Vector3(posX, object.transform.localScale.y/2, posZ), Quaternion.Euler(rotation.x, rotation.y, rotation.z));
-        
-        else
-        Instantiate(object, Vector3(posX, 0, posZ), Quaternion.Euler(rotation.x, rotation.y, rotation.z));
-    }
-    
-    function Start()
-    {
-        
-    }
+``` javascript
+var grass:GameObject;
+var water:GameObject;
+var sand:GameObject;
+var wood:GameObject;
+
+function CreateDecor(rotation:Vector3, posX:int, posZ:int, object:GameObject, bool:boolean)
+{
+     if (bool)
+     Instantiate(object, Vector3(posX, object.transform.localScale.y/2, posZ), Quaternion.Euler(rotation.x, rotation.y, rotation.z));
+     
+     else
+     Instantiate(object, Vector3(posX, 0, posZ), Quaternion.Euler(rotation.x, rotation.y, rotation.z));
+}
+
+function Start()
+{
+   
+}
+```
 
 Assignez le fichier a un GameObject et les variables depuis l'inspecteur en les cherchant dans le dossier GameObject et ImportAssets (minTree pour wood, grass, water, et sand1).
 
@@ -109,19 +117,25 @@ Maintenant que nous avons préparer les principales affaires ainis que la map, i
 
 Pour commencer, créons une nouvelle variable :
 
-<code>var ExampleType:Type;</code>
+``` javascript
+var ExampleType:Type;
+```
 
 Maintenant, dans la fonction Start() ou InitType(), rajoutons ceci :
 
-<code>ExampleType = Type(id, nom);</code>
+``` javascript
+ExampleType = Type(id, nom);
+```
 
 id reprèsente l'id (int) de notre type (les id de -1 à 19 sont déjà pris dans le jeu).
 nom reprèsente son appelation (String).
 
 C'est une chose de faite, maintenant, rajoutons les faiblesses et resistances (à votre choix).
 
-    ExampleType.AddFaiblesse(faiblesse, nombre);
-    ExampleType.AddResistance(resistance, nombre);
+``` javascript
+ExampleType.AddFaiblesse(faiblesse, nombre);
+ExampleType.AddResistance(resistance, nombre);
+```
 
 faiblesse représente l'id du type auquel il y a une faiblesse.
 resistante représente l'id du type auquel il y a une resistante.
@@ -129,84 +143,95 @@ Et nombre représente la place de la faiblesse/resistance, elle varie de 0 à 4,
 
 Par exemple ceci :
 
+``` javascript
+ExampleType.AddFaiblesse(2, 0);
+ExampleType.AddFaiblesse(3, 1);
+ExampleType.AddFaiblesse(7, 2);
+
+ExampleType.AddResistance(5, 0);
+ExampleType.AddResistance(8, 1);
+```
+
+Notre type et enfin créer ! Regardons comment créer une Espèce.
+
+### Class finale
+
+``` javascript
+var ExampleMod:Mod;
+var ExampleType:Type;
+
+function Start ()
+{
+    ExampleMod = Mod("MyMod");
+    
+    InitEspece();
+    InitAttaque();
+    InitNature();
+    InitType();
+}
+
+function InitEspece()
+{
+    
+}
+
+function InitAttaque()
+{
+    
+}
+
+function InitNature()
+{
+    
+}
+
+function InitType()
+{
+    ExampleType = Type(20, "Gravité");
+    
     ExampleType.AddFaiblesse(2, 0);
     ExampleType.AddFaiblesse(3, 1);
     ExampleType.AddFaiblesse(7, 2);
     
     ExampleType.AddResistance(5, 0);
     ExampleType.AddResistance(8, 1);
-
-Notre type et enfin créer ! Regardons comment créer une Espèce.
-
-### Class finale
-
-    var ExampleMod:Mod;
-    var ExampleType:Type;
-    
-    function Start ()
-    {
-       ExampleMod = Mod("MyMod");
-       
-       InitEspece();
-       InitAttaque();
-       InitNature();
-       InitType();
-    }
-    
-    function InitEspece()
-    {
-       
-    }
-    
-    function InitAttaque()
-    {
-       
-    }
-    
-    function InitNature()
-    {
-       
-    }
-    
-    function InitType()
-    {
-       ExampleType = Type(20, "Gravité");
-       
-       ExampleType.AddFaiblesse(2, 0);
-       ExampleType.AddFaiblesse(3, 1);
-       ExampleType.AddFaiblesse(7, 2);
-       
-       ExampleType.AddResistance(5, 0);
-       ExampleType.AddResistance(8, 1);
-    }
+}
+```
 
 # Une nouvelle Espèce
 Dans cette partie nous allons apprendre à créer une nouvelle Espèce de Pokémon.
 
 Commençons par déclarer une nouvelle variable dans notre class :
 
-<code>var ExampleEspece:Espece;</code>
+``` javascript
+var ExampleEspece:Espece;
+```
 
 Maintenant fais, nous allons rajoutez dans la fonction Start() ou InitEspece() cette ligne :
-<code>ExampleEspece = Espece(type1, type2, pv, att, atts, def, defs, vitesse, nom);</code>
+``` javascript
+ExampleEspece = Espece(type1, type2, pv, att, atts, def, defs, vitesse, nom);
+```
 Aussi remplacez ces paramètres par les stats de bases (int) de vôtre espèce (voir Poképédia ou Bulbapédia pour savoir à quoi sert les stats de bases).
 Remplacez type1 et type2 par les variables (Type) construits auparavant.
 Et bien sur, nom est le nom de l'espèce (String).
 
 Cela donne pour moi ça :
 
-<code>ExampleEspece = Espece(ExampleType, null, 59, 68, 95, 25, 55, 55, "Graviton");</code>
+``` javascript
+ExampleEspece = Espece(ExampleType, null, 59, 68, 95, 25, 55, 55, "Graviton");
+```
 
 Maintenant c'est fait ! Une nouvelle Espèce a été ajouté au jeu !
 
 ### Class finale
 
-    var ExampleMod:Mod;
-    var ExampleType:Type;
-    var ExampleEspece:Espece
-    
-    function Start ()
-    {
+``` javascript
+var ExampleMod:Mod;
+var ExampleType:Type;
+var ExampleEspece:Espece
+
+function Start ()
+{
        ExampleMod = Mod("MyMod");
        
        InitEspece();
