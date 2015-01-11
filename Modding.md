@@ -266,6 +266,7 @@ function Start ()
        ExampleType.AddResistance(5, 0);
        ExampleType.AddResistance(8, 1);
     }
+```
 
 # Les Attaques et les Natures
 Yes, j'ai mon Espèce, mon Type, et maintenant nous allons créer une nouvelle attaque  et une Nature !
@@ -273,11 +274,15 @@ Yes, j'ai mon Espèce, mon Type, et maintenant nous allons créer une nouvelle a
 ## Les Attaques
 Comme d'habitude, une variable à déclarer :
 
-<code>var ExampleAttaque:Attak;</code>
+``` javascript
+var ExampleAttaque:Attak;
+```
 
 Puis une ligne à ajouter dans Start() ou InitAttaque() :
 
-<code>ExampleAttaque = Attak(nom, type, pss, pui, prec, pp);</code>
+``` javascript
+ExampleAttaque = Attak(nom, type, pss, pui, prec, pp);
+```
 
 nom, représente le nom de l'attaque (String).
 type, bah, son type.
@@ -288,25 +293,34 @@ pp reprèsente le nombre de points de pouvoir du Pokémon.
 
 Ca peut donner par exemple ceci :
 
-<code>ExampleAttaque = Attak("Nouvelle Comète", ExampleType, 1, 80, 100, 10);</code>
+``` javascript
+ExampleAttaque = Attak("Nouvelle Comète", ExampleType, 1, 80, 100, 10);
+```
 
 ## Les Natures
 Les Natures, c'est super simple, juste une variable :
 
-<code>var ExampleNature:Nature;</code>
+``` javascript
+var ExampleNature:Nature;
+```
 
 Ainsi que le constructeur de la class Nature a appeler (Dans Start() ou InitNature()).
 
-<code>ExampleNature = Nature(att, atts, def, defs, vitesse);</code>
+``` javascript
+ExampleNature = Nature(att, atts, def, defs, vitesse);
+```
 
 Remplacer ces noms par vôtre choix entre ces trois chiffres : 1(Augmentation), 0(Rien), -1(Diminution).
 
 Chez moi c'est sa :
 
-<code>ExampleNature = Nature(0, 1, 0, 0, -1);</code>
+``` javascript
+ExampleNature = Nature(0, 1, 0, 0, -1);
+```
 
 ### Class finale
 
+``` javascript
     var ExampleMod:Mod;
     var ExampleType:Type;
     var ExampleEspece:Espece
@@ -349,5 +363,6 @@ Chez moi c'est sa :
        ExampleType.AddResistance(5, 0);
        ExampleType.AddResistance(8, 1);
     }
+```
 
 Page en construction...
